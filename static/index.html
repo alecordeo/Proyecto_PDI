@@ -4,27 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penumbra · Diagnóstico de iluminación urbana</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app">
-  <aside class="lateral">
-    <h1>Penumbra</h1>
-    <p class="lema">Diagnóstico de iluminación de calles a partir de una fotografía.</p>
-    <label class="carga" id="zona" tabindex="0">
-      <input type="file" id="archivo" accept="image/*" hidden>
-      <img id="vista" alt="Imagen cargada" hidden>
-      <span id="zona-texto">Arrastra la foto de tu calle aquí o haz clic para elegirla</span>
-    </label>
-    <button class="sec" id="btn-ejemplo" type="button">Probar con una escena de ejemplo</button>
-    <p class="meta" id="meta"></p>
-    <p class="nota">La imagen se procesa en tu equipo con OpenCV; no se envía a ningún servicio externo.</p>
-  </aside>
-
-  <main>
+<header class="top"><h1>Penumbra</h1><p>Diagnóstico de iluminación de calles a partir de una fotografía</p></header>
+<main>
+  <section class="hero">
+    <div class="carga-col">
+      <label class="carga" id="zona" tabindex="0">
+        <input type="file" id="archivo" accept="image/*" hidden>
+        <img id="vista" alt="Imagen cargada" hidden>
+        <span id="zona-texto">Arrastra una foto aquí o haz clic para elegirla</span>
+      </label>
+      <button class="sec" id="btn-ejemplo" type="button">Usar escena de ejemplo</button>
+      <p class="meta" id="meta">El procesamiento se hace en tu equipo con OpenCV.</p>
+    </div>
     <section class="medidor" aria-live="polite">
-      <h2 id="veredicto">Carga una imagen para medir su luminancia</h2>
+      <h2 id="veredicto">Carga una imagen para comenzar</h2>
       <p id="detalle">Los cuatro análisis se calculan sobre la misma foto.</p>
       <div class="escala">
         <div class="barra"></div>
@@ -33,8 +30,8 @@
       </div>
       <div class="ejes"><span>0 · negro</span><span>255 · blanco</span></div>
     </section>
-
-    <div id="aviso" role="alert" hidden></div>
+  </section>
+<div id="aviso" role="alert" hidden></div>
 
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="luminancia" aria-selected="true">Luminancia</button>
@@ -82,7 +79,6 @@
       <div class="res"></div>
     </section>
   </main>
-</div>
 <script src="app.js"></script>
 </body>
 </html>

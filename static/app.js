@@ -60,11 +60,11 @@ function histSVG(h, umbral, media, linea) {
   const W = 640, H = 220, m = 28, max = Math.max(...h), n = h.length, bw = (W - 2 * m) / n;
   const X = v => m + v / 256 * (W - 2 * m);
   let g = `<svg class="hist" viewBox="0 0 ${W} ${H}" role="img" aria-label="Histograma de luminancia">`;
-  if (linea) g += `<polyline fill="#f0a20266" stroke="#8f5b00" points="${m},${H - m} ${h.map((v, i) => `${X(i)},${H - m - v / max * (H - 2 * m)}`).join(" ")} ${W - m},${H - m}"/>`;
-  else h.forEach((v, i) => { const a = v / max * (H - 2 * m); g += `<rect x="${m + i * bw + 1}" y="${H - m - a}" width="${bw - 2}" height="${a}" fill="#2a3260"/>`; });
-  if (umbral != null) g += `<line x1="${X(umbral)}" x2="${X(umbral)}" y1="8" y2="${H - m}" stroke="#a8281f" stroke-dasharray="5 4" stroke-width="2"/><text x="${X(umbral) + 4}" y="18" font-size="12" fill="#a8281f">τ = ${umbral}</text>`;
-  if (media != null) g += `<line x1="${X(media)}" x2="${X(media)}" y1="8" y2="${H - m}" stroke="#1d7348" stroke-width="2"/><text x="${X(media) + 4}" y="34" font-size="12" fill="#1d7348">media ${media.toFixed(1)}</text>`;
-  g += `<line x1="${m}" x2="${W - m}" y1="${H - m}" y2="${H - m}" stroke="#525873"/><text x="${m}" y="${H - 8}" font-size="12" fill="#525873">0</text><text x="${W - m - 18}" y="${H - 8}" font-size="12" fill="#525873">255</text><text x="${W / 2 - 40}" y="${H - 8}" font-size="12" fill="#525873">nivel de gris</text></svg>`;
+  if (linea) g += `<polyline fill="#2563eb33" stroke="#1d4ed8" points="${m},${H - m} ${h.map((v, i) => `${X(i)},${H - m - v / max * (H - 2 * m)}`).join(" ")} ${W - m},${H - m}"/>`;
+  else h.forEach((v, i) => { const a = v / max * (H - 2 * m); g += `<rect x="${m + i * bw + 1}" y="${H - m - a}" width="${bw - 2}" height="${a}" fill="#2563eb"/>`; });
+  if (umbral != null) g += `<line x1="${X(umbral)}" x2="${X(umbral)}" y1="8" y2="${H - m}" stroke="#b42318" stroke-dasharray="5 4" stroke-width="2"/><text x="${X(umbral) + 4}" y="18" font-size="12" fill="#b42318">τ = ${umbral}</text>`;
+  if (media != null) g += `<line x1="${X(media)}" x2="${X(media)}" y1="8" y2="${H - m}" stroke="#15803d" stroke-width="2"/><text x="${X(media) + 4}" y="34" font-size="12" fill="#15803d">media ${media.toFixed(1)}</text>`;
+  g += `<line x1="${m}" x2="${W - m}" y1="${H - m}" y2="${H - m}" stroke="#64748b"/><text x="${m}" y="${H - 8}" font-size="12" fill="#64748b">0</text><text x="${W - m - 18}" y="${H - 8}" font-size="12" fill="#64748b">255</text><text x="${W / 2 - 40}" y="${H - 8}" font-size="12" fill="#64748b">nivel de gris</text></svg>`;
   return g;
 }
 
