@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penumbra · Diagnóstico de iluminación urbana</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="lateral">
+    <h1>Penumbra</h1>
+    <p class="lema">Diagnóstico de iluminación de calles a partir de una fotografía.</p>
+    <label class="carga" id="zona" tabindex="0">
+      <input type="file" id="archivo" accept="image/*" hidden>
+      <img id="vista" alt="Imagen cargada" hidden>
+      <span id="zona-texto">Arrastra la foto de tu calle aquí o haz clic para elegirla</span>
+    </label>
+    <button class="sec" id="btn-ejemplo" type="button">Probar con una escena de ejemplo</button>
+    <p class="meta" id="meta"></p>
+    <p class="nota">La imagen se procesa en tu equipo con OpenCV; no se envía a ningún servicio externo.</p>
+  </aside>
+
+  <main>
+    <section class="medidor" aria-live="polite">
+      <h2 id="veredicto">Carga una imagen para medir su luminancia</h2>
+      <p id="detalle">Los cuatro análisis se calculan sobre la misma foto.</p>
+      <div class="escala">
+        <div class="barra"></div>
+        <div class="tick media" id="t-media" hidden><b>media</b></div>
+        <div class="tick umbral" id="t-umbral" hidden><b>umbral</b></div>
+      </div>
+      <div class="ejes"><span>0 · negro</span><span>255 · blanco</span></div>
+    </section>
+
+    <div id="aviso" role="alert" hidden></div>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="luminancia" aria-selected="true">Luminancia</button>
+      <button role="tab" data-tab="mapa" aria-selected="false">Mapa de calor</button>
+      <button role="tab" data-tab="luminarias" aria-selected="false">Luminarias</button>
+      <button role="tab" data-tab="pipeline" aria-selected="false">Pipeline PDI</button>
+    </nav>
+
+    <section class="panel" id="p-luminancia" data-api="luminancia">
+      <p class="expl">Promedia los niveles de gris y compara con un umbral τ: si la media queda por debajo, la calle se considera mal iluminada.</p>
+      <div class="ctrls"><label>Umbral τ <output></output><input type="range" min="0" max="255" value="60" data-param="umbral"></label></div>
+      <div class="res"></div>
+    </section>
+
+    <section class="panel" id="p-mapa" data-api="mapa-calor" hidden>
+      <p class="expl">Divide la imagen en bloques y calcula la luminancia de cada uno. Los azules son zonas con déficit de luz; los rojos, zonas bien iluminadas.</p>
+      <div class="ctrls">
+        <label>Tamaño de bloque (px) <output></output><input type="range" min="5" max="100" value="25" data-param="bloque"></label>
+        <label>Umbral de déficit <output></output><input type="range" min="0" max="255" value="60" data-param="umbral"></label>
+      </div>
+      <div class="res"></div>
+    </section>
+
+    <section class="panel" id="p-luminarias" data-api="luminarias" hidden>
+      <p class="expl">Umbraliza la imagen, busca contornos y cuenta como luminaria cada mancha brillante con área suficiente. Úsala con fotos nocturnas.</p>
+      <div class="ctrls">
+        <label>Umbral de luz <output></output><input type="range" min="0" max="255" value="150" data-param="umbral"></label>
+        <label>Área mínima (px²) <output></output><input type="range" min="1" max="2000" value="100" data-param="area"></label>
+      </div>
+      <div class="res"></div>
+    </section>
+
+    <section class="panel" id="p-pipeline" data-api="pipeline" hidden>
+      <p class="expl">Reproduce el notebook: elige un preprocesamiento según el brillo, suaviza, segmenta, detecta bordes y calcula descriptores para clasificar la escena.</p>
+      <div class="ctrls">
+        <label>Caso
+          <select data-param="caso">
+            <option value="auto">Automático (según brillo)</option>
+            <option value="mucha">Mucha iluminación</option>
+            <option value="poca">Poca iluminación</option>
+            <option value="sin">Sin iluminación</option>
+          </select>
+        </label>
+      </div>
+      <div class="res"></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
